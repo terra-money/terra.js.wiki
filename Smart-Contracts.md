@@ -96,7 +96,7 @@ const execute = new MsgExecuteContract(
 );
 
 const executeTx = await wallet.createAndSignTx({
-  msg: [execute]
+  msgs: [execute]
 });
 
 const executeTxResult = await terra.tx.broadcast(executeTx);
