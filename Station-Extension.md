@@ -10,7 +10,7 @@ Terra Station Extension is a web-wallet extension for Chrome that enables webpag
 import { Extension, Wallet } from "@terra-money/@terra.js";
 
 let wallet: Wallet;
-const extension = Extension();
+const extension = new Extension();
 extension.connect();
 extension.on("connect", (w: Wallet) => {
   w = wallet;
