@@ -1,8 +1,8 @@
-The following code segment demonstrates how to create a simple price oracle feeder with Terra.js, using a [LocalTerra](https://github.com/terra-project/LocalTerra) network. The prices aren't live in this example -- it just tracks the public LCD node's current registered oracle price and submits them to the local testnet.
+The following code segment demonstrates how to create a simple price oracle feeder with Terra.js, using a [LocalTerra](https://github.com/terra-money/LocalTerra) network. The prices aren't live in this example -- it just tracks the public LCD node's current registered oracle price and submits them to the local testnet.
 
 Note the following:
 
-1. Prevotes are automatically generated using [`MsgAggregateExchangeRateVote.getPrevote()`](https://terra-project.github.io/terra.js/classes/msgexchangeratevote.html#getprevote)
+1. Prevotes are automatically generated using [`MsgAggregateExchangeRateVote.getPrevote()`](https://terra-money.github.io/terra.js/classes/msgexchangeratevote.html#getprevote)
 
 2. `MsgAggregateExchangeRateVote` messages must precede `MsgAggregateExchangeRatePrevote` messages in sequence inside a transaction otherwise the `MsgAggregateExchangeRatePrevote` would override the current registered outstanding prevote for the validator.
 
