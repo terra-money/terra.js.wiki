@@ -56,7 +56,7 @@ async function main() {
   const client = new LCDClient({
     URL: "http://localhost:1317/",
     chainID: "localterra",
-    gasPrices: "1.7805ukrw",
+    gasPrices: "169.77ukrw",
   });
 
   // Granter (terra1x46rqay4d3cssq8gxxvqz8xt6nwlz4td20k38v)
