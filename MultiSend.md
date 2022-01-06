@@ -1,81 +1,83 @@
 ```js
-import {
-  LCDClient,
-  MnemonicKey,
-  MsgMultiSend,
-  StdTx,
-  Account,
-} from "@terra-money/terra.js";
-
-const {
-  TESTNET_LCD_URL = "http://localhost:1317",
-  TESTNET_CHAIN_ID = "localterra",
-} = process.env;
+import { LCDClient, MnemonicKey, MsgMultiSend, SignDoc } from '@terra-money/terra.js';
 
 async function main() {
-  const client = new LCDClient({
-    URL: TESTNET_LCD_URL,
-    chainID: TESTNET_CHAIN_ID,
-    gasPrices: "0.15uluna",
-    gasAdjustment: 1.4,
+  // create a key out of a mnemonic
+  const mk = new MnemonicKey({
+    mnemonic:
+      'notice oak worry limit wrap speak medal online prefer cluster roof addict wrist behave treat actual wasp year salad speed social layer crew genius',
   });
 
-  const keys = {
-    test1: new MnemonicKey({
-      mnemonic:
-        "notice oak worry limit wrap speak medal online prefer cluster roof addict wrist behave treat actual wasp year salad speed social layer crew genius",
-    }),
-    test2: new MnemonicKey({
-      mnemonic:
-        "quality vacuum heart guard buzz spike sight swarm shove special gym robust assume sudden deposit grid alcohol choice devote leader tilt noodle tide penalty",
-    }),
-    test3: new MnemonicKey({
-      mnemonic:
-        "symbol force gallery make bulk round subway violin worry mixture penalty kingdom boring survey tool fringe patrol sausage hard admit remember broken alien absorb",
-    }),
-  };
+  const mk2 = new MnemonicKey({
+    mnemonic:
+      'arrest word woman erupt kiss tank neck achieve diagram gadget siren rare valve replace outside angry dance possible purchase extra yellow cruise pride august',
+  });
 
-  const wallet = client.wallet(keys.test1);
-  const output = new MsgMultiSend.Output(
-    "terra199vw7724lzkwz6lf2hsx04lrxfkz09tg8dlp6r",
-    "1000000uluna"
-  );
+  const bombay = new LCDClient({
+    chainID: 'localterra',
+    URL: 'http://localhost:1317',
+    gasPrices: { uusd: 0.38 },
+  });
 
-  const tx = await wallet.createTx({
-    msgs: [
-      new MsgMultiSend(
-        [
-          new MsgMultiSend.Input(keys.test1.accAddress, "1000000uluna"),
-          new MsgMultiSend.Input(keys.test2.accAddress, "1000000uluna"),
-          new MsgMultiSend.Input(keys.test3.accAddress, "1000000uluna"),
-        ],
-        [output, output, output]
-      ),
+  // create a simple message that moves coin balances
+  const send = new MsgMultiSend(
+    [
+      new MsgMultiSend.Input('terra1x46rqay4d3cssq8gxxvqz8xt6nwlz4td20k38v', {
+        uusd: 100000,
+      }),
+      new MsgMultiSend.Input('terra1fqwsd6as9v7f93vja2u7yjs98enawcaq6ge2dx', {
+        uusd: 200000,
+      }),
     ],
-  });
-
-  const signatures = await Promise.all(
-    ["test1", "test2", "test3"].map(async (keyName) => {
-      const key = keys[keyName] as MnemonicKey;
-      const acc = (await client.auth.accountInfo(key.accAddress)) as Account;
-
-      tx.account_number = acc.account_number;
-      tx.sequence = acc.sequence;
-
-      return key.createSignature(tx);
-    })
+    [
+      new MsgMultiSend.Output('terra17lmam6zguazs5q5u6z5mmx76uj63gldnse2pdp', {
+        uusd: 150000,
+      }),
+      new MsgMultiSend.Output('terra1gufrav46pnpwf03yu7xz76ylkmatsxtplrxnmc', {
+        uusd: 150000,
+      }),
+    ]
   );
 
-  const stdTx = new StdTx(tx.msgs, tx.fee, signatures, tx.memo);
+  const accInfo = await bombay.auth.accountInfo(mk.accAddress);
+  const accInfo2 = await bombay.auth.accountInfo(mk2.accAddress);
 
-  await client.tx
-    .broadcastSync(stdTx)
-    .then((result) => {
-      console.log(result);
-    })
-    .catch((err) => {
-      console.error(err.message);
-    });
+  const tx = await bombay.tx.create(
+    [
+      { address: mk.accAddress, sequenceNumber: accInfo.getSequenceNumber() },
+      { address: mk2.accAddress, sequenceNumber: accInfo2.getSequenceNumber() },
+    ],
+    {
+      msgs: [send],
+      memo: 'memo',
+      gasPrices: { uusd: 0.456 },
+      gasAdjustment: 1.4,
+    }
+  );
+
+  const sig1 = await mk.createSignatureAmino(
+    new SignDoc(
+      bombay.config.chainID,
+      accInfo.getAccountNumber(),
+      accInfo.getSequenceNumber(),
+      tx.auth_info,
+      tx.body
+    )
+  );
+
+  const sig2 = await mk2.createSignatureAmino(
+    new SignDoc(
+      bombay.config.chainID,
+      accInfo2.getAccountNumber(),
+      accInfo2.getSequenceNumber(),
+      tx.auth_info,
+      tx.body
+    )
+  );
+
+  tx.appendSignatures([sig1, sig2]);
+  console.log(JSON.stringify(tx.toData()));
+  bombay.tx.broadcast(tx).then(console.log);
 }
 
 main().catch(console.error);
