@@ -1,3 +1,6 @@
+---
+**IMPORTANT NOTICE:** This module is going to be deprecated, please go to https://github.com/terra-money/wallet-provider for wallet integration.
+---
 **NOTE:** The API for Station Extension is undergoing rapid development and is highly unstable. If you are developing a DApp, please check regularly for updates as breaking changes may be introduced frequently.
 
 ## What is Station Extension?
