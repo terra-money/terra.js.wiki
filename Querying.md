@@ -11,20 +11,4 @@ async main() {
 main();
 ```
 
-Each module has its own set of querying functions. You can explore the documentation to get a comprehensive list:
-
-- [`auth`](https://terra-money.github.io/terra.js/modules/client_lcd_api_AuthAPI.html)
-- [`bank`](https://terra-money.github.io/terra.js/modules/client_lcd_api_BankAPI.html)
-- [`distribution`](https://terra-money.github.io/terra.js/modules/client_lcd_api_DistributionAPI.html)
-- [`gov`](https://terra-money.github.io/terra.js/modules/client_lcd_api_GovAPI.html)
-- [`market`](https://terra-money.github.io/terra.js/modules/client_lcd_api_MarketAPI.html)
-- [`mint`](https://terra-money.github.io/terra.js/modules/client_lcd_api_MintAPI.html)
-- [`msgauth`](https://terra-money.github.io/terra.js/modules/client_lcd_api_MsgAuthAPI.html)
-- [`oracle`](https://terra-money.github.io/terra.js/modules/client_lcd_api_OracleAPI.html)
-- [`slashing`](https://terra-money.github.io/terra.js/modules/client_lcd_api_SlashingAPI.html)
-- [`staking`](https://terra-money.github.io/terra.js/modules/client_lcd_api_StakingAPI.html)
-- [`supply`](https://terra-money.github.io/terra.js/modules/client_lcd_api_SupplyAPI.html)
-- [`tendermint`](https://terra-money.github.io/terra.js/modules/client_lcd_api_TendermintAPI.html)
-- [`treasury`](https://terra-money.github.io/terra.js/modules/client_lcd_api_TreasuryAPI.html)
-- [`tx`](https://terra-money.github.io/terra.js/modules/client_lcd_api_TxAPI.html)
-- [`wasm`](https://terra-money.github.io/terra.js/modules/client_lcd_api_WasmAPI.html)
+Consult https://docs.terra.money/SDKs/Terra-js/Overview.html for an overview of modules available on `terra.`
