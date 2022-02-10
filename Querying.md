@@ -11,4 +11,4 @@ async main() {
 main();
 ```
 
-Consult https://docs.terra.money/SDKs/Terra-js/Overview.html for an overview of modules available on the `terra` `LCDClient` instance.
+Consult https://docs.terra.money/docs/develop/sdks/terra-js/README.html for an overview of modules available on the `terra` `LCDClient` instance.
